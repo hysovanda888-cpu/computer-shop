@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECHSTORE — The Next-Gen Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f7f6f2;
+      --text: #18181b;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #111827;
+      --accent-hover: #374151;
+      --badge-new: #111827;
+      --badge-sale: #b91c1c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .logo strong { font-size: 20px; letter-spacing: 2px; font-weight: 700; }
+    .logo span { font-size: 9px; letter-spacing: 2.5px; color: var(--muted); text-transform: uppercase; }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--muted); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .search-box {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+    }
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 13px;
+      width: 150px;
+    }
+    .icon-btn {
+      position: relative;
+      font-size: 18px;
+      padding: 6px;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+    .icon-btn:hover { background: var(--bg-soft); }
+    .badge-count {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--bg-soft);
+      padding: 70px 20px;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-tag {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 46px;
+      line-height: 1.15;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 28px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .hero-img {
+      background: #eae8e1;
+      border-radius: 12px;
+      height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .hero-img .emoji { font-size: 90px; margin-bottom: 12px; }
+    .hero-img span { font-size: 13px; color: var(--muted); letter-spacing: 1px; }
+
+    /* Trust Badges */
+    .trust-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-item h4 { font-size: 15px; margin-bottom: 4px; }
+    .trust-item p { font-size: 13px; color: var(--muted); }
+
+    /* Sections */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+    }
+    .section-head h2 { font-size: 26px; font-weight: 600; }
+    .section-head a { font-size: 14px; text-decoration: underline; color: var(--muted); }
+
+    /* Categories */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 14px;
+    }
+    .cat-card {
+      background: var(--bg-soft);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 20px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-card:hover, .cat-card.active {
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .cat-card .icon { font-size: 28px; margin-bottom: 8px; }
+    .cat-card span { font-size: 13px; font-weight: 500; }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    }
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .badge-new { background: var(--badge-new); }
+    .badge-sale { background: var(--badge-sale); }
+    .wish-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      font-size: 15px;
+    }
+    .product-thumb {
+      height: 190px;
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+    }
+    .product-info {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .product-cat { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .product-title { font-size: 15px; font-weight: 600; margin: 4px 0 6px; }
+    .product-rating { font-size: 12px; color: #d97706; margin-bottom: 10px; }
+    .product-price { margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .price-now { font-size: 16px; font-weight: 700; }
+    .price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+    .add-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    .add-btn:hover { background: var(--accent-hover); }
+
+    /* Drawer (Cart & Wishlist) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      z-index: 200;
+    }
+    .overlay.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 100%;
+      max-width: 380px;
+      height: 100vh;
+      background: #fff;
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s ease;
+      box-shadow: -8px 0 24px rgba(0,0,0,0.1);
+    }
+    .drawer.open { right: 0; }
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+    .drawer-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .drawer-item h5 { font-size: 14px; }
+    .drawer-item p { font-size: 13px; color: var(--muted); }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .drawer-footer {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      padding: 50px 20px 24px;
+      margin-top: 40px;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto 36px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 30px;
+    }
+    .footer-col h5 { font-size: 14px; margin-bottom: 12px; }
+    .footer-col p, .footer-col li { font-size: 13px; color: var(--muted); margin-bottom: 8px; list-style: none; }
+    .newsletter { display: flex; gap: 6px; margin-top: 10px; }
+    .newsletter input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .copyright {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 820px) {
+      nav { display: none; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin: 0 auto 24px; }
+      .trust-bar { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <strong>TECHSTORE</strong>
+        <span>The Next-Gen Performance</span>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#categories">Shop</a></li>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#footer">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Search products..." />
+        </div>
+        <button class="icon-btn" onclick="openDrawer('wishlist')" title="Wishlist">
+          🤍 <span class="badge-count" id="wishCount">0</span>
+        </button>
+        <button class="icon-btn" onclick="openDrawer('cart')" title="Cart">
+          🛒 <span class="badge-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">Official Hardware • Phnom Penh, Cambodia</div>
+        <h1>Power that scales, design that endures.</h1>
+        <p>Authentic laptops, custom PCs, and precision peripherals built for developers, gamers, and creators.</p>
+        <a href="#featured" class="btn-primary">Shop the Range</a>
+      </div>
+      <div class="hero-img">
+        <div class="emoji">💻</div>
+        <strong>ASUS TUF Gaming F16</strong>
+        <span>AMD Ryzen 7 • 16GB RAM • RTX Graphics</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Badges -->
+  <section class="trust-bar">
+    <div class="trust-item">
+      <h4>100% Authentic</h4>
+      <p>Official brand warranty on all hardware</p>
+    </div>
+    <div class="trust-item">
+      <h4>Fast Delivery</h4>
+      <p>Same-day in Phnom Penh, 1–3 days nationwide</p>
+    </div>
+    <div class="trust-item">
+      <h4>Secure Payment</h4>
+      <p>ABA KHQR, Wing & Cash on Delivery</p>
+    </div>
+    <div class="trust-item">
+      <h4>Tech Support</h4>
+      <p>Free setup & consultation for students</p>
+    </div>
+  </section>
+
+  <!-- Shop by Category -->
+  <section class="section" id="categories">
+    <div class="section-head">
+      <h2>Shop by Category</h2>
+    </div>
+    <div class="categories" id="categoryList"></div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section" id="featured">
+    <div class="section-head">
+      <h2>Featured Products</h2>
+      <a href="#featured" onclick="filterCategory('All')">View All</a>
+    </div>
+    <div class="products-grid" id="productGrid"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="margin-bottom: 10px;">
+          <strong>TECHSTORE</strong>
+          <span>The Next-Gen Performance</span>
+        </div>
+        <p>Your trusted computer shop in Phnom Penh for laptops, gaming gear, and study setups.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li>Laptops</li>
+          <li>Desktops</li>
+          <li>Monitors</li>
+          <li>Accessories</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <ul>
+          <li>Contact Us</li>
+          <li>Warranty Policy</li>
+          <li>Delivery Info</li>
+          <li>FAQ</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Stay in the loop</h5>
+        <p>Get new arrivals and student discounts in your inbox.</p>
+        <div class="newsletter">
+          <input type="email" id="newsEmail" placeholder="Enter your email" />
+          <button class="btn-primary" style="padding: 9px 14px;" onclick="subscribeNews()">Join</button>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2026 TECHSTORE Cambodia. All rights reserved.</div>
+  </footer>
+
+  <!-- Overlay & Drawers -->
+  <div class="overlay" id="overlay" onclick="closeDrawers()"></div>
+
+  <!-- Wishlist Drawer -->
+  <div class="drawer" id="wishlistDrawer">
+    <div class="drawer-header">
+      <h4>My Wishlist</h4>
+      <button onclick="closeDrawers()">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlistBody"></div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h4>Your Product</h4>
+      <button onclick="closeDrawers()">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn-primary" style="width: 100%;" onclick="checkout()">Check Out</button>
+    </div>
+  </div>
+
+  <script>
+    const categories = [
+      { name: "All", icon: "✨" },
+      { name: "Laptops", icon: "💻" },
+      { name: "Monitors", icon: "🖥️" },
+      { name: "Keyboards", icon: "⌨️" },
+      { name: "Mice", icon: "🖱️" },
+      { name: "Headsets", icon: "🎧" },
+      { name: "Components", icon: "⚡" }
+    ];
+
+    const products = [
+      { id: 1, name: "ASUS TUF Gaming F16", category: "Laptops", price: 1099, oldPrice: 1249, rating: "★★★★★ (98)", badge: "New", icon: "💻" },
+      { id: 2, name: "MacBook Air M3 13\"", category: "Laptops", price: 1049, oldPrice: 1149, rating: "★★★★★ (142)", badge: "", icon: "💻" },
+      { id: 3, name: "LG UltraGear 27\" 180Hz", category: "Monitors", price: 249, oldPrice: 299, rating: "★★★★☆ (76)", badge: "Sale", icon: "🖥️" },
+      { id: 4, name: "Keychron K2 Mechanical", category: "Keyboards", price: 89, oldPrice: 105, rating: "★★★★★ (65)", badge: "New", icon: "⌨️" },
+      { id: 5, name: "Logitech G Pro X Superlight", category: "Mice", price: 129, oldPrice: 149, rating: "★★★★★ (112)", badge: "", icon: "🖱️" },
+      { id: 6, name: "HyperX Cloud III Headset", category: "Headsets", price: 95, oldPrice: 110, rating: "★★★★☆ (54)", badge: "Sale", icon: "🎧" },
+      { id: 7, name: "Samsung 990 Pro 1TB NVMe", category: "Components", price: 115, oldPrice: 135, rating: "★★★★★ (88)", badge: "", icon: "⚡" },
+      { id: 8, name: "MSI RTX 4060 Ventus 2X", category: "Components", price: 329, oldPrice: 359, rating: "★★★★☆ (43)", badge: "Sale", icon: "⚡" }
+    ];
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let cart = [];
+    let wishlist = [];
+
+    function renderCategories() {
+      const container = document.getElementById("categoryList");
+      container.innerHTML = categories.map(c => `
+        <div class="cat-card ${activeCategory === c.name ? 'active' : ''}" onclick="filterCategory('${c.name}')">
+          <div class="icon">${c.icon}</div>
+          <span>${c.name}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color: var(--muted);">Product not found.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isWished = wishlist.includes(p.id);
+        return `
+          <div class="product-card">
+            ${p.badge ? `<span class="product-badge ${p.badge === 'New' ? 'badge-new' : 'badge-sale'}">${p.badge}</span>` : ''}
+            <button class="wish-btn" onclick="toggleWishlist(${p.id})">${isWished ? '❤️' : '🤍'}</button>
+            <div class="product-thumb">${p.icon}</div>
+            <div class="product-info">
+              <span class="product-cat">${p.category}</span>
+              <h3 class="product-title">${p.name}</h3>
+              <div class="product-rating">${p.rating}</div>
+              <div class="product-price">
+                <span class="price-now">$${p.price.toFixed(2)}</span>
+                <span class="price-old">$${p.oldPrice.toFixed(2)}</span>
+              </div>
+              <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const item = cart.find(c => c.id === id);
+      if (item) item.qty++;
+      else {
+        const prod = products.find(p => p.id === id);
+        cart.push({ ...prod, qty: 1 });
+      }
+      updateUI();
+      openDrawer("cart");
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      updateUI();
+    }
+
+    function toggleWishlist(id) {
+      if (wishlist.includes(id)) wishlist = wishlist.filter(w => w !== id);
+      else wishlist.push(id);
+      updateUI();
+    }
+
+    function updateUI() {
+      document.getElementById("cartCount").textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("wishCount").textContent = wishlist.length;
+
+      // Render Cart
+      const cartBody = document.getElementById("cartBody");
+      if (cart.length === 0) {
+        cartBody.innerHTML = `<p style="color: var(--muted);">Your cart is empty.</p>`;
+      } else {
+        cartBody.innerHTML = cart.map(i => `
+          <div class="drawer-item">
+            <div>
+              <h5>${i.name}</h5>
+              <p>$${i.price.toFixed(2)} × ${i.qty}</p>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${i.id}, -1)">-</button>
+              <span>${i.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById("cartTotal").textContent = `$${total.toFixed(2)}`;
+
+      // Render Wishlist
+      const wishBody = document.getElementById("wishlistBody");
+      if (wishlist.length === 0) {
+        wishBody.innerHTML = `<p style="color: var(--muted);">No items in wishlist.</p>`;
+      } else {
+        wishBody.innerHTML = wishlist.map(id => {
+          const p = products.find(item => item.id === id);
+          return `
+            <div class="drawer-item">
+              <div>
+                <h5>${p.name}</h5>
+                <p>$${p.price.toFixed(2)}</p>
+              </div>
+              <button class="btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="addToCart(${p.id})">Add</button>
+            </div>
+          `;
+        }).join("");
+      }
+      renderProducts();
+    }
+
+    function openDrawer(type) {
+      closeDrawers();
+      document.getElementById("overlay").classList.add("open");
+      document.getElementById(type === "cart" ? "cartDrawer" : "wishlistDrawer").classList.add("open");
+    }
+
+    function closeDrawers() {
+      document.getElementById("overlay").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("wishlistDrawer").classList.remove("open");
+    }
+
+    function checkout() {
+      if (cart.length === 0) return alert("សូមជ្រើសរើសផលិតផលជាមុនសិន!");
+      const total = document.getElementById("cartTotal").textContent;
+      alert(`ការកម្ម៉ង់របស់អ្នកជោគជ័យ! សរុបទឹកប្រាក់៖ ${total}`);
+      cart = [];
+      updateUI();
+      closeDrawers();
+    }
+
+    function subscribeNews() {
+      const email = document.getElementById("newsEmail").value.trim();
+      if (!email) return alert("សូមបញ្ចូលអ៊ីមែលរបស់អ្នក!");
+      alert("សូមអរគុណសម្រាប់ការចុះឈ្មោះ!");
+      document.getElementById("newsEmail").value = "";
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    renderCategories();
+    updateUI();
+  </script>
+</body>
+</html>
